@@ -239,9 +239,10 @@ class NotificationListenerViewModel @Inject constructor(
                     action = Intent.ACTION_SEND
                     type = "text/plain"
                     putExtra(Intent.EXTRA_TEXT, logText)
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK
                 }
-                context.startActivity(Intent.createChooser(shareIntent, "Share Logs"))
+                val chooser = Intent.createChooser(shareIntent, "Share Logs")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                context.startActivity(chooser)
             } catch (e: Exception) {
                 notificationRepository.insertLog("Error berbagi logs: ${e.message}", "ERROR")
             }
